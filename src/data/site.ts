@@ -17,4 +17,5 @@ export const links: SiteLink[] = [
   { id: "github", title: "🐙 GitHub", url: "https://github.com/littlion" },
   { id: "blog", title: "✍️ 블로그", url: "https://blog.naver.com/littlion" },
   { id: "email", title: "📬 이메일", url: "mailto:khk_reader@gmail.com" },
+  { id: "sns", title: "⛳️ SNS", url: "https://www.facebook.com/kwangho.kim/" },
 ];
