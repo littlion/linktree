@@ -17,7 +17,7 @@ export default function LinkCard({ id, title, url }: SiteLink) {
       onAuxClick={(event) => {
         if (event.button === 1) recordClick();
       }}
-      className="flex min-h-16 w-full items-center justify-center rounded-2xl border border-line bg-card px-5 py-4 text-center font-medium transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="flex min-h-16 w-full items-center justify-center rounded-3xl border border-line bg-card px-6 py-4 text-center font-medium shadow-glass backdrop-blur-xl transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-card-hover hover:shadow-glass-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       {title}
     </a>

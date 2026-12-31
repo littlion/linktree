@@ -1,23 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f3f7f4;
-  --foreground: #1b2a21;
-  --muted: #56675c;
-  --card: #ffffff;
-  --line: #d3dfd6;
-  --accent: #3f7d58;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #121a15;
-    --foreground: #e8f0ea;
-    --muted: #a3b5a9;
-    --card: #1c2720;
-    --line: #33443a;
-    --accent: #7fc49b;
-  }
+  color-scheme: light;
+  --background: #fdf3e7;
+  --foreground: #3b2a21;
+  --muted: #7a6153;
+  --card: rgb(255 255 255 / 0.45);
+  --card-hover: rgb(255 255 255 / 0.62);
+  --line: rgb(255 255 255 / 0.75);
+  --accent: #b4623c;
+  --shadow-color: 150 88 56;
 }
 
 @theme inline {
@@ -25,13 +17,33 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+  --shadow-glass: inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 8px 24px -10px rgb(var(--shadow-color) / 0.22);
+  --shadow-glass-hover: inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 12px 28px -10px rgb(var(--shadow-color) / 0.3);
+  --shadow-avatar: 0 2px 6px rgb(var(--shadow-color) / 0.14),
+    0 18px 40px -12px rgb(var(--shadow-color) / 0.42);
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
     "Malgun Gothic", "Noto Sans KR", sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+/* 스크롤해도 배경이 고정되도록 별도 레이어로 그립니다. (iOS는 background-attachment: fixed 미지원) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(70% 45% at 12% 8%, #fffaf0 0%, transparent 100%),
+    radial-gradient(75% 50% at 95% 55%, #ffd3b8 0%, transparent 100%),
+    radial-gradient(70% 45% at 5% 90%, #ffe3c2 0%, transparent 100%),
+    linear-gradient(165deg, #fdf5e8 0%, #fde8d6 55%, #fbd5c0 100%);
 }

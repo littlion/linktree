@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { profile } from "@/data/site";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
